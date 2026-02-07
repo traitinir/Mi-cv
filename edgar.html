@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edgar Edyn Freites Rodríguez - Curriculum Vitae</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --accent-dark: #52d3aa;
+            --text-primary: #e6f1ff;
+            --text-secondary: #8892b0;
+            --card-bg: rgba(17, 34, 64, 0.7);
+            --shadow: rgba(2, 12, 27, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(100, 255, 218, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(100, 255, 218, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header principal con foto ACTUALIZADA */
+        .main-header {
+            display: flex;
+            gap: 40px;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+            margin-bottom: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo-container {
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 25px rgba(100, 255, 218, 0.4);
+            background-color: var(--secondary);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-name {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, var(--accent), #5eead4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .profile-title {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .personal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .detail-item i {
+            color: var(--accent);
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            min-width: 100px;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+        }
+
+        /* Secciones */
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            box-shadow: 0 10px 30px -15px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -15px var(--shadow);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .section-title h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Perfil profesional */
+        .profile-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Sección de Información Bancaria - NUEVA Y SIMPLIFICADA */
+        .bank-section {
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.9), rgba(10, 25, 47, 0.9));
+            border: 1px solid rgba(100, 255, 218, 0.3);
+        }
+
+        .bank-card {
+            background: rgba(10, 25, 47, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bank-card h4 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bank-detail {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(17, 34, 64, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .bank-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bank-value {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            word-break: break-all;
+            padding: 5px 0;
+        }
+
+        .price-tag {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 20px;
+            border: 2px solid rgba(100, 255, 218, 0.3);
+            text-align: center;
+        }
+
+        /* Experiencia laboral */
+        .job {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .job:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .job-company {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .job-period {
+            background-color: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .job-details {
+            padding-left: 20px;
+        }
+
+        .job-details li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .job-details li strong {
+            color: var(--text-primary);
+        }
+
+        /* Habilidades técnicas */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background-color: rgba(10, 25, 47, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .skill-category h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-list {
+            list-style-type: none;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.1);
+            color: var(--text-secondary);
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li i {
+            color: var(--accent);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Formación académica */
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .education-item {
+            background-color: rgba(10, 25, 47, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            border-top: 3px solid var(--accent);
+        }
+
+        .education-item h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .education-item p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .education-features {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+
+        .education-features li {
+            padding: 5px 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .education-features li i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Idiomas */
+        .languages-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(10, 25, 47, 0.5);
+            border-radius: 8px;
+            min-width: 150px;
+            transition: transform 0.3s ease;
+        }
+
+        .language-item:hover {
+            transform: scale(1.05);
+        }
+
+        .language-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .language-level {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 3px 10px;
+            background-color: rgba(100, 255, 218, 0.1);
+            border-radius: 12px;
+        }
+
+        /* Efectos de partículas */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-name {
+                font-size: 2.2rem;
+            }
+            
+            .personal-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-container, .education-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .languages-container {
+                justify-content: center;
+            }
+            
+            .bank-card {
+                padding: 20px;
+            }
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado principal con foto ACTUALIZADA -->
+        <header class="main-header">
+            <div class="profile-photo-container">
+                <!-- FOTO ACTUALIZADA con nombre edgar.png -->
+                <img src="edgar.png" alt="Edgar Edyn Freites Rodríguez" class="profile-photo">
+            </div>
+            
+            <div class="profile-info">
+                <h1 class="profile-name">Edgar Edyn Freites Rodríguez</h1>
+                <h2 class="profile-title">Ingeniero de Redes y Desarrollador Full Stack</h2>
+                
+                <div class="personal-details">
+                    <div class="detail-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span class="detail-label">Edad:</span>
+                        <span class="detail-value">32 años</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="detail-label">País:</span>
+                        <span class="detail-value">Venezuela</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <span class="detail-label">Teléfono:</span>
+                        <span class="detail-value">0414-6066057</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">traitinir@gmail.com</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-laptop-house"></i>
+                        <span class="detail-label">Disponibilidad:</span>
+                        <span class="detail-value">Remota / Presencial</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-network-wired"></i>
+                        <span class="detail-label">Especialidad:</span>
+                        <span class="detail-value">Redes + Desarrollo + IA</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Perfil Profesional -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-user-tie"></i>
+                <h3>PERFIL PROFESIONAL</h3>
+            </div>
+            <p class="profile-text">
+                Ingeniero de Redes y Desarrollador Full Stack con experiencia en la arquitectura de infraestructuras críticas y el desarrollo de soluciones software escalables. Combina un profundo conocimiento técnico en equipos de telecomunicaciones (MikroTik, Ubiquiti, OLTs) con programación avanzada (Python, PHP, Node.js) e inteligencia artificial para optimizar sistemas y automatizar procesos. Destaca por su capacidad para transferir conocimiento técnico complejo a equipos diversos, aplicando una disciplina analítica y gestión de riesgo perfeccionadas en mercados financieros (CFD, Forex, Crypto) al diagnóstico de sistemas y la toma de decisiones técnicas.
+                <br><br>
+                Caracterizado por una curiosidad técnica insaciable y una rápida capacidad de aprendizaje, se mantiene en constante actualización mediante certificaciones y proyectos personales que exploran la intersección entre redes, software e inteligencia artificial.
+            </p>
+        </section>
+
+        <!-- Experiencia Laboral -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-briefcase"></i>
+                <h3>EXPERIENCIA LABORAL</h3>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Ingeniero de Redes y Desarrollador</div>
+                        <div class="job-company">UNICOMSI</div>
+                    </div>
+                    <div class="job-period">Actual</div>
+                </div>
+                <ul class="job-details">
+                    <li><strong>Arquitectura de Red:</strong> Diseñó e implementó una red robusta para un WISP utilizando MikroTik, Ubiquiti y OLT VSOL, incrementando la estabilidad en un 40% y expandiendo cobertura a tres municipios.</li>
+                    <li><strong>Automatización con Python:</strong> Desarrolló scripts para monitoreo y backup automático de más de 150 dispositivos, reduciendo 15 horas semanales de trabajo manual.</li>
+                    <li><strong>Sistema de Facturación Integrado:</strong> Migró un sistema legacy a una plataforma web en PHP/Node.js, integrando la API del OLT para sincronización automática de clientes y reduciendo errores en un 75%.</li>
+                    <li><strong>Solución Predictiva con IA:</strong> Implementó un modelo de machine learning para analizar tráfico y predecir fallas, anticipando el 90% de incidencias críticas.</li>
+                    <li><strong>Integración de Nuevas Tecnologías:</strong> Dominó la API de un nuevo OLT Datapro en una semana, logrando integración completa con el sistema de facturación en 10 días.</li>
+                </ul>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Ingeniero de Redes y Desarrollador</div>
+                        <div class="job-company">WNET</div>
+                    </div>
+                    <div class="job-period">Anterior</div>
+                </div>
+                <ul class="job-details">
+                    <li><strong>Optimización de Infraestructura:</strong> Rediseñó la topología de red, mejorando estabilidad y reduciendo incidencias.</li>
+                    <li><strong>Automatización de Procesos:</strong> Implementó scripts de monitoreo y backup automatizado para equipos MikroTik y Ubiquiti.</li>
+                    <li><strong>Integración de Sistemas:</strong> Desarrolló módulos personalizados para facturación y gestión de clientes.</li>
+                </ul>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Ingeniero de Redes y Desarrollador</div>
+                        <div class="job-company">LNORTE</div>
+                    </div>
+                    <div class="job-period">Anterior</div>
+                </div>
+                <ul class="job-details">
+                    <li><strong>Gestión de Redes FTTH:</strong> Configuración y administración de OLTs Huawei y TP-Link, optimizando la distribución de ancho de banda.</li>
+                    <li><strong>Monitoreo Centralizado:</strong> Implementó herramientas para detección de fallas en tiempo real, mejorando la respuesta técnica.</li>
+                    <li><strong>Capacitación Técnica:</strong> Entrenó a técnicos en configuración avanzada y diagnóstico de incidencias.</li>
+                </ul>
+            </div>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Ingeniero de Redes y Desarrollador</div>
+                        <div class="job-company">Lb9.net</div>
+                    </div>
+                    <div class="job-period">Anterior</div>
+                </div>
+                <ul class="job-details">
+                    <li><strong>Desarrollo de Soluciones Web:</strong> Creación de sistemas internos en PHP y Node.js para gestión de clientes y soporte técnico.</li>
+                    <li><strong>Integración de IA:</strong> Desarrollo de chatbots internos con GPT-API para soporte automatizado.</li>
+                    <li><strong>Optimización de Red:</strong> Implementación de balanceo de carga y redundancia en enlaces críticos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Habilidades Técnicas -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-laptop-code"></i>
+                <h3>HABILIDADES TÉCNICAS</h3>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h4><i class="fas fa-network-wired"></i> Redes y Telecomunicaciones</h4>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Equipamiento: Configuración avanzada de MikroTik, Ubiquiti, Mimosa, TP-Link Omada</li>
+                        <li><i class="fas fa-check"></i> FTTH/GPON: Administración de OLTs (VSOL, Datapro, TP-Link, Huawei)</li>
+                        <li><i class="fas fa-check"></i> Optimización: Diseño de redes robustas, balanceo de carga, QoS, MPLS</li>
+                        <li><i class="fas fa-check"></i> Monitoreo: Herramientas de monitoreo de rendimiento y detección de fallas</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-code"></i> Desarrollo y Programación</h4>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Lenguajes: Python, PHP, JavaScript (Node.js)</li>
+                        <li><i class="fas fa-check"></i> Desarrollo Web: Backend (APIs RESTful, sistemas de facturación)</li>
+                        <li><i class="fas fa-check"></i> Automatización: Scripting para tareas de red y gestión de sistemas</li>
+                        <li><i class="fas fa-check"></i> Bases de Datos: MySQL, MongoDB, sistemas de gestión</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4><i class="fas fa-brain"></i> Inteligencia Artificial y Análisis</h4>
+                    <ul class="skill-list">
+                        <li><i class="fas fa-check"></i> Machine Learning: Modelos predictivos para mantenimiento de infraestructura</li>
+                        <li><i class="fas fa-check"></i> Prompt Engineering: Optimización de interacciones con LLMs</li>
+                        <li><i class="fas fa-check"></i> Análisis de Datos: Procesamiento y visualización de métricas de red</li>
+                        <li><i class="fas fa-check"></i> Integración de IA: Chatbots y sistemas de soporte automatizado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formación Académica - Actualizada -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>FORMACIÓN ACADÉMICA</h3>
+            </div>
+            <div class="education-container">
+                <div class="education-item">
+                    <h4>Formación en Ingeniería de Redes</h4>
+                    <p>Amplia experiencia práctica en diseño, implementación y administración de infraestructuras de red empresariales y para proveedores de servicios de internet.</p>
+                    <ul class="education-features">
+                        <li><i class="fas fa-check-circle"></i> Conocimiento avanzado en protocolos de red y telecomunicaciones</li>
+                        <li><i class="fas fa-check-circle"></i> Experiencia práctica con equipos de múltiples fabricantes</li>
+                        <li><i class="fas fa-check-circle"></i> Especialización en redes FTTH/GPON y soluciones WISP</li>
+                    </ul>
+                </div>
+                
+                <div class="education-item">
+                    <h4>Desarrollo Profesional Continuo</h4>
+                    <p>Autodidacta con enfoque en la constante actualización de conocimientos técnicos mediante proyectos prácticos y exploración de nuevas tecnologías.</p>
+                    <ul class="education-features">
+                        <li><i class="fas fa-check-circle"></i> Aprendizaje activo de nuevas tecnologías y frameworks</li>
+                        <li><i class="fas fa-check-circle"></i> Proyectos personales en intersección de redes, software e IA</li>
+                        <li><i class="fas fa-check-circle"></i> Participación en comunidades técnicas y foros especializados</li>
+                    </ul>
+                </div>
+                
+                <div class="education-item">
+                    <h4>Especialización en Automatización</h4>
+                    <p>Desarrollo de habilidades en scripting y automatización para optimizar procesos de gestión de infraestructura tecnológica.</p>
+                    <ul class="education-features">
+                        <li><i class="fas fa-check-circle"></i> Scripting en Python para administración de redes</li>
+                        <li><i class="fas fa-check-circle"></i> Automatización de tareas repetitivas y monitoreo</li>
+                        <li><i class="fas fa-check-circle"></i> Integración de sistemas mediante APIs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Idiomas -->
+        <section class="section">
+            <div class="section-title">
+                <i class="fas fa-language"></i>
+                <h3>IDIOMAS</h3>
+            </div>
+            <div class="languages-container">
+                <div class="language-item">
+                    <div class="language-name">Español</div>
+                    <div class="language-level">Nativo</div>
+                </div>
+                <div class="language-item">
+                    <div class="language-name">Inglés</div>
+                    <div class="language-level">Profesional Técnico</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Información Bancaria - AL FINAL -->
+        <section class="section bank-section">
+            <div class="section-title">
+                <i class="fas fa-university"></i>
+                <h3>INFORMACIÓN BANCARIA</h3>
+            </div>
+            
+            <div class="bank-card">
+                <h4><i class="fas fa-credit-card"></i> Datos para Transferencias</h4>
+                
+                <div class="bank-detail">
+                    <div class="bank-label">
+                        <i class="fas fa-user"></i> Nombre Titular:
+                    </div>
+                    <div class="bank-value">Luis Antonio Santelis Flores</div>
+                </div>
+                
+                <div class="bank-detail">
+                    <div class="bank-label">
+                        <i class="fas fa-building"></i> Entidad Bancaria:
+                    </div>
+                    <div class="bank-value">NU MEXICO</div>
+                </div>
+                
+                <div class="bank-detail">
+                    <div class="bank-label">
+                        <i class="fas fa-hashtag"></i> Número CLABE:
+                    </div>
+                    <div class="bank-value">638180010155173782</div>
+                </div>
+                
+                <div class="bank-detail">
+                    <div class="bank-label">
+                        <i class="fas fa-credit-card"></i> Número de Cuenta:
+                    </div>
+                    <div class="bank-value">01015517378</div>
+                </div>
+                
+                <div class="price-tag">
+                    <i class="fas fa-dollar-sign"></i> Tarifa Mensual: $450
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Crear efecto de partículas tecnológicas
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            
+            // Crear partículas
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Posición aleatoria
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 3 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Animación
+                const duration = Math.random() * 10 + 10;
+                particle.style.animation = `float ${duration}s infinite ease-in-out`;
+                
+                // Agregar al contenedor
+                container.appendChild(particle);
+                
+                // Crear keyframes para animación de flotación
+                const styleSheet = document.createElement('style');
+                styleSheet.textContent = `
+                    @keyframes float {
+                        0%, 100% { transform: translateY(0) translateX(0); opacity: 0.5; }
+                        25% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+                        50% { transform: translateY(-10px) translateX(-10px); opacity: 0.3; }
+                        75% { transform: translateY(10px) translateX(15px); opacity: 0.6; }
+                    }
+                `;
+                document.head.appendChild(styleSheet);
+            }
+            
+            // Efecto de resaltado al pasar el mouse sobre las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.addEventListener('mouseenter', function() {
+                    this.style.borderColor = 'rgba(100, 255, 218, 0.3)';
+                });
+                
+                section.addEventListener('mouseleave', function() {
+                    this.style.borderColor = 'rgba(100, 255, 218, 0.1)';
+                });
+            });
+            
+            // Confirmación de foto cargada
+            const img = new Image();
+            img.src = 'edgar.png';
+            img.onload = function() {
+                console.log("✅ Foto 'edgar.png' cargada correctamente");
+            };
+            img.onerror = function() {
+                console.log("⚠️ Asegúrate de tener el archivo 'edgar.png' en la misma carpeta");
+            };
+        });
+    </script>
+</body>
+</html>
